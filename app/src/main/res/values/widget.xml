@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Safa prayer widget: colours are Safa's own (emerald, deep emerald, antique gold, ivory). -->
+<resources>
+    <color name="safa_emerald">#0F5A45</color>
+    <color name="safa_emerald_light">#14705A</color>
+    <color name="safa_deep">#0B3A2E</color>
+    <color name="safa_gold">#D9B76A</color>
+    <color name="safa_gold_deep">#A8823A</color>
+    <color name="safa_ivory">#F6F1E4</color>
+    <color name="safa_ivory_soft">#C0F6F1E4</color>
+    <color name="safa_ivory_faint">#99F6F1E4</color>
+    <dimen name="widget_radius">24dp</dimen>
+    <dimen name="widget_pad_h">16dp</dimen>
+    <dimen name="widget_pad_v">13dp</dimen>
+
+    <string name="widget_label">Prayer times</string>
+    <string name="widget_description">The next prayer with a live countdown and today\'s times, always in step with Safa.</string>
+    <string name="widget_empty">Open Safa once to show your prayer times here.</string>
+    <string name="widget_next">Next Prayer</string>
+    <string name="widget_added">Safa prayer widget added to your home screen</string>
+    <string name="widget_already">The Safa widget is already on your home screen.</string>
+    <string name="widget_pin_hint">Touch and hold an empty spot on your home screen, tap Widgets, then choose Safa.</string>
+</resources>
