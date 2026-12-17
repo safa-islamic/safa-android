@@ -27,12 +27,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.16"
-            android:text="SAFA"
+            android:fontFamily="@font/safa_display_semibold"
+            android:includeFontPadding="false"
+            android:text="Safa"
             android:textColor="@color/safa_gold"
-            android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textSize="14sp" />
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -44,29 +43,30 @@
             android:maxLines="1"
             android:text="Next Prayer"
             android:textColor="@color/safa_gold"
-            android:textSize="10.5sp" />
+            android:textSize="10.5sp"
+            android:fontFamily="@font/safa_text_semibold" />
         <TextView
             android:id="@+id/next_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="serif"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="Maghrib"
             android:textColor="@color/safa_ivory"
-            android:textSize="21sp" />
+            android:textSize="21sp"
+            android:fontFamily="@font/safa_display_semibold" />
         <TextView
             android:id="@+id/next_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:fontFamily="sans-serif-medium"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="8:03 PM"
             android:textColor="@color/safa_ivory"
-            android:textSize="21sp" />
+            android:textSize="21sp"
+            android:fontFamily="@font/safa_text_bold" />
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -83,18 +83,18 @@
                 android:id="@+id/countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
                 android:textColor="@color/safa_gold"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                android:fontFamily="@font/safa_text_semibold" />
             <TextView
                 android:id="@+id/countdown_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
                 android:text="2:57:12"
                 android:textColor="@color/safa_gold"
                 android:textSize="12sp"
-                android:visibility="gone" />
+                android:visibility="gone"
+                android:fontFamily="@font/safa_text_semibold" />
         </LinearLayout>
         <TextView
             android:id="@+id/city"
@@ -105,7 +105,8 @@
             android:maxLines="1"
             android:text="Sydney"
             android:textColor="@color/safa_ivory_faint"
-            android:textSize="10.5sp" />
+            android:textSize="10.5sp"
+            android:fontFamily="@font/safa_text_regular" />
     </LinearLayout>
 
     <TextView
@@ -117,5 +118,6 @@
         android:text="@string/widget_empty"
         android:textColor="@color/safa_ivory"
         android:textSize="12.5sp"
-        android:visibility="gone" />
+        android:visibility="gone"
+        android:fontFamily="@font/safa_text_medium" />
 </FrameLayout>

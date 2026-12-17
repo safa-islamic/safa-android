@@ -52,7 +52,7 @@ public class WidgetRenderTest {
         d.put("s", new JSONObject().put("next", arabic ? "الصلاة القادمة" : "Next Prayer").put("open", "Open Safa to update the prayer times"));
         SimpleDateFormat ymd = new SimpleDateFormat("yyyy-MM-dd", Locale.US); ymd.setTimeZone(TimeZone.getTimeZone(TZ));
         JSONArray days = new JSONArray();
-        for (int o = -1; o <= 3; o++) {
+        for (int o = -1; o <= 7; o++) {
             long base = dayStart(o);
             JSONArray t = new JSONArray(), f = new JSONArray(), g = new JSONArray();
             for (int[] hm : HM) {
@@ -63,7 +63,10 @@ public class WidgetRenderTest {
                 String s = h12 + ":" + (hm[1] < 10 ? "0" : "") + hm[1];
                 g.put(s); f.put(s + (hm[0] < 12 ? " AM" : " PM"));
             }
-            days.put(new JSONObject().put("d", ymd.format(base + 12 * 3600_000L)).put("h", (8 + o) + " Rajab 1448 AH").put("t", t).put("f", f).put("g", g));
+            JSONObject day = new JSONObject().put("d", ymd.format(base + 12 * 3600_000L)).put("h", (8 + o) + " Rajab 1448 AH").put("t", t).put("f", f).put("g", g);
+            Calendar wd = Calendar.getInstance(TimeZone.getTimeZone(TZ)); wd.setTimeInMillis(base + 12 * 3600_000L);
+            if (wd.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) day.put("jn", arabic ? "الجمعة" : "Jumu‘ah");
+            days.put(day);
         }
         d.put("days", days);
         return d.toString();
@@ -90,11 +93,35 @@ public class WidgetRenderTest {
         assertEquals(s.nextAt + 500, s.nextChange);
     }
 
+    /** days from today (0..6) to the next Friday in Sydney */
+    private static int fridayOffset() {
+        for (int o = 0; o < 7; o++) {
+            Calendar c = Calendar.getInstance(TimeZone.getTimeZone(TZ)); c.setTimeInMillis(dayStart(o) + 12 * 3600_000L);
+            if (c.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) return o;
+        }
+        return 0;
+    }
+
+    @Test
+    public void namesJumuahOnFridays() throws Exception {
+        Context c = ctx();
+        WidgetStore.save(c, data(false));
+        int fri = fridayOffset();
+        PrayerWidgetProvider.State s = PrayerWidgetProvider.State.compute(c, at(fri, 10, 0));
+        assertTrue(s.ok); assertEquals(2, s.nextIdx); assertTrue(s.friday);
+        assertEquals("Jumu‘ah", s.names[2]);                                    // next prayer on a Friday morning is Jumu'ah
+        s = PrayerWidgetProvider.State.compute(c, at(fri == 0 ? 1 : fri - 1, 10, 0));
+        assertEquals("Dhuhr", s.names[2]); assertFalse(s.friday);               // and the day before it is Dhuhr
+        WidgetStore.save(c, data(true));
+        s = PrayerWidgetProvider.State.compute(c, at(fri, 10, 0));
+        assertEquals("الجمعة", s.names[2]); assertTrue(s.arabicScript);
+    }
+
     @Test
     public void showsAHelpfulMessageWithoutData() throws Exception {
         Context c = ctx();
         WidgetStore.save(c, data(false));
-        PrayerWidgetProvider.State s = PrayerWidgetProvider.State.compute(c, at(10, 12, 0)); // beyond the synced days
+        PrayerWidgetProvider.State s = PrayerWidgetProvider.State.compute(c, at(14, 12, 0)); // beyond the synced days
         assertFalse(s.ok);
         assertTrue(s.message.length() > 0);
     }
@@ -109,9 +136,12 @@ public class WidgetRenderTest {
                 {"wide-after-isha", false, false, at(0, 22, 30), 330, 158},
                 {"wide-tall", false, false, at(0, 9, 30), 330, 200},
                 {"wide-arabic", false, true, at(0, 13, 10), 330, 158},
+                {"wide-friday", false, false, at(fridayOffset(), 10, 0), 330, 158},
+                {"wide-friday-arabic", false, true, at(fridayOffset(), 10, 0), 330, 158},
                 {"small", true, false, at(0, 17, 6), 158, 158},
                 {"small-arabic", true, true, at(0, 17, 6), 158, 158},
                 {"wide-no-data", false, false, at(20, 12, 0), 330, 158},
+                {"small-friday", true, false, at(fridayOffset(), 10, 0), 158, 158},
         };
         InstrumentationRegistry.getInstrumentation().runOnMainSync(new Runnable() {
             @Override public void run() {

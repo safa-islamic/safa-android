@@ -134,7 +134,10 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     }
 
     static RemoteViews build(Context ctx, boolean small, State s) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.widget_prayer_small : R.layout.widget_prayer);
+        int layout = s.arabicScript
+                ? (small ? R.layout.widget_prayer_small_ar : R.layout.widget_prayer_ar)   // Amiri, as in the app
+                : (small ? R.layout.widget_prayer_small : R.layout.widget_prayer);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), layout);
         v.setOnClickPendingIntent(R.id.widget_root, openApp(ctx));
 
         if (!s.ok) {
@@ -242,6 +245,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         String[] fmt = new String[6];
         String[] shortFmt = new String[6];
         boolean[] passed = new boolean[6];
+        boolean arabicScript;
+        boolean friday;
         int nextIdx;
         long nextAt;
         long nextChange;
@@ -261,6 +266,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                 JSONArray nm = d.optJSONArray("names");
                 if (nm != null && nm.length() == 6) for (int i = 0; i < 6; i++) s.names[i] = nm.getString(i);
                 s.city = d.optString("city", "");
+                s.arabicScript = d.optBoolean("rtl", false) || s.names[0].matches(".*[\\u0600-\\u06FF].*");
 
                 TimeZone tz = TimeZone.getTimeZone(d.optString("tz", TimeZone.getDefault().getID()));
                 SimpleDateFormat ymd = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
@@ -287,6 +293,9 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                     s.passed[i] = t[i] <= now;
                 }
                 s.hijri = day.optString("h", "");
+                // Fridays: the Dhuhr slot is Jumu'ah, named exactly as the app names it
+                String jn = day.optString("jn", "");
+                if (!jn.isEmpty()) { s.names[2] = jn; s.friday = true; }
                 s.nextIdx = nextIdx;
                 s.nextAt = t[nextIdx];
                 s.nextChange = t[nextIdx] + 500;
