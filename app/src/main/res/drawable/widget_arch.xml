@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a mihrab arch, drawn faintly behind the widget's content -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp" android:height="160dp"
+    android:viewportWidth="140" android:viewportHeight="160">
+    <path android:strokeColor="#D9B76A" android:strokeAlpha="0.16" android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M20,160 L20,78 C20,44 44,22 70,6 C96,22 120,44 120,78 L120,160" />
+    <path android:strokeColor="#D9B76A" android:strokeAlpha="0.10" android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M38,160 L38,84 C38,60 54,42 70,30 C86,42 102,60 102,84 L102,160" />
+    <path android:fillColor="#D9B76A" android:fillAlpha="0.14"
+        android:pathData="M70,52 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>

@@ -20,6 +20,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
+import com.theonenetwork.safa.widget.PrayerWidgetProvider;
+import com.theonenetwork.safa.widget.WidgetStore;
+
 
 
 public class LauncherActivity
@@ -40,6 +43,8 @@ public class LauncherActivity
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+        // The app sends its prayer times for the home-screen widget once it has loaded: collect them shortly after.
+        try { PrayerWidgetProvider.scheduleRefreshes(this); } catch (Exception ignored) { }
     }
 
     @Override
@@ -47,7 +52,12 @@ public class LauncherActivity
         // Get the original launch Url.
         Uri uri = super.getLaunchingUrl();
 
-        
+        // Hand Safa the private key that links it to this phone's prayer widget.
+        try {
+            if (uri != null && uri.getQueryParameter("dk") == null) {
+                uri = uri.buildUpon().appendQueryParameter("dk", WidgetStore.deviceKey(this)).build();
+            }
+        } catch (Exception ignored) { }
 
         return uri;
     }

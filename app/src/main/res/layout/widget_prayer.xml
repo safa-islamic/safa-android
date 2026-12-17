@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Safa prayer widget, wide (4×2 and larger). Filled in by PrayerWidgetProvider; the sample text is what the widget picker shows. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg">
+
+    <ImageView
+        android:layout_width="110dp"
+        android:layout_height="126dp"
+        android:layout_gravity="end|top"
+        android:layout_marginEnd="6dp"
+        android:layout_marginTop="2dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_arch" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/widget_pad_h"
+        android:paddingEnd="@dimen/widget_pad_h"
+        android:paddingTop="@dimen/widget_pad_v"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/safa_display_semibold"
+                android:includeFontPadding="false"
+                android:text="Safa"
+                android:textColor="@color/safa_gold"
+                android:textSize="15sp" />
+            <TextView
+                android:id="@+id/city"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Sydney"
+                android:textColor="@color/safa_ivory_faint"
+                android:textSize="11sp"
+                android:fontFamily="@font/safa_text_regular" />
+            <TextView
+                android:id="@+id/hijri"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:maxLines="1"
+                android:text="8 Rajab 1448 AH"
+                android:textColor="@color/safa_ivory_faint"
+                android:textSize="11sp"
+                android:fontFamily="@font/safa_text_regular" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/next_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Next Prayer"
+                    android:textColor="@color/safa_gold"
+                    android:textSize="11.5sp"
+                    android:fontFamily="@font/safa_text_semibold" />
+                <TextView
+                    android:id="@+id/next_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Maghrib"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="27sp"
+                    android:fontFamily="@font/safa_display_semibold" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/next_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="8:03 PM"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="25sp"
+                    android:fontFamily="@font/safa_text_bold" />
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:layout_marginEnd="4dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/widget_clock" />
+                    <Chronometer
+                        android:id="@+id/countdown"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/safa_gold"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/safa_text_semibold" />
+                    <TextView
+                        android:id="@+id/countdown_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2:57:12"
+                        android:textColor="@color/safa_gold"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        android:fontFamily="@font/safa_text_semibold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:id="@+id/p0"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="0dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+                <TextView
+                    android:id="@+id/n0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Fajr"
+                    android:textColor="@color/safa_ivory_soft"
+                    android:textSize="10.5sp"
+                    android:fontFamily="@font/safa_text_medium" />
+                <TextView
+                    android:id="@+id/t0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="3:55"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/safa_text_bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/p1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+                <TextView
+                    android:id="@+id/n1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Dhuhr"
+                    android:textColor="@color/safa_ivory_soft"
+                    android:textSize="10.5sp"
+                    android:fontFamily="@font/safa_text_medium" />
+                <TextView
+                    android:id="@+id/t1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="12:52"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/safa_text_bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/p2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+                <TextView
+                    android:id="@+id/n2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Asr"
+                    android:textColor="@color/safa_ivory_soft"
+                    android:textSize="10.5sp"
+                    android:fontFamily="@font/safa_text_medium" />
+                <TextView
+                    android:id="@+id/t2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="4:36"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/safa_text_bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/p3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+                <TextView
+                    android:id="@+id/n3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Maghrib"
+                    android:textColor="@color/safa_ivory_soft"
+                    android:textSize="10.5sp"
+                    android:fontFamily="@font/safa_text_medium" />
+                <TextView
+                    android:id="@+id/t3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="8:03"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/safa_text_bold" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/p4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+                <TextView
+                    android:id="@+id/n4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="Isha"
+                    android:textColor="@color/safa_ivory_soft"
+                    android:textSize="10.5sp"
+                    android:fontFamily="@font/safa_text_medium" />
+                <TextView
+                    android:id="@+id/t4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="9:41"
+                    android:textColor="@color/safa_ivory"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/safa_text_bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="18dp"
+        android:text="@string/widget_empty"
+        android:textColor="@color/safa_ivory"
+        android:textSize="14sp"
+        android:visibility="gone"
+        android:fontFamily="@font/safa_text_medium" />
+</FrameLayout>
